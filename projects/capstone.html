@@ -1,0 +1,394 @@
+<!DOCTYPE HTML>
+<!--
+	Aerial by HTML5 UP — extended project page
+	Connor Tough — Engineering Portfolio
+-->
+<html>
+	<head>
+		<title>Shoulder Dislocation Reduction Trainer, Connor Tough</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload project-page">
+		<div id="wrapper">
+			<div id="bg"></div>
+			<div id="overlay"></div>
+			<div id="main">
+
+				<nav class="project-topbar">
+					<a href="../index.html">&larr;&nbsp;&nbsp;Back to Portfolio</a>
+					<span class="site-title">Connor Tough</span>
+					<a href="hydrofoil.html">Next: Hydrofoil&nbsp;&nbsp;&rarr;</a>
+				</nav>
+
+				<div class="project-hero">
+					<h1>Shoulder Dislocation Reduction Trainer</h1>
+					<p class="lead">
+						An instrumented, biofidelic shoulder manikin that lets healthcare trainees
+						practise Kocher&rsquo;s Maneuver with realistic muscular resistance and
+						real-time feedback, without risking patient safety.
+					</p>
+				</div>
+
+				<main class="project-body">
+
+					<!-- HERO IMAGE — Figure 21: final prototype at the Capstone Expo -->
+					<div class="image-gallery cols-1">
+						<div class="gallery-item">
+							<img src="../images/capstone-hero.jpg" alt="The final shoulder dislocation reduction trainer prototype on display at the McMaster Capstone Expo, a manikin torso wearing a white tank top with the instrumented arm and shoulder assembly mounted in place.">
+						</div>
+					</div>
+					<p class="gallery-caption">The final prototype on display at the McMaster Capstone Expo.</p>
+
+					<!-- ══════════════════════════════════════════════════════════════
+					     SECTION 01 — PROBLEM STATEMENT & NEED
+					     ══════════════════════════════════════════════════════════════ -->
+					<section class="project-section">
+						<h2><span class="num">01</span> Problem Statement</h2>
+
+						<p>
+							Anterior Glenohumeral Dislocations (AGD) typically occur from traumatic events in
+							which the arm is placed in an abducted and externally rotated position, causing the
+							humeral head to displace anteriorly from the glenoid. The prevalence of these
+							injuries is 1&ndash;2% in the general population, with the highest prevalence in
+							males between the ages of 15&ndash;30. In these cases, medical personnel perform a
+							closed reduction technique to reset the position of the humerus. One such method,
+							Kocher&rsquo;s Maneuver (KM), involves manipulating the arm through a series of set
+							movements to guide the humeral head back to the glenoid.
+						</p>
+
+						<p>
+							Physician procedural skill directly impacts patient outcomes, although current
+							teaching methods are limited to theoretical instruction and supervised practice on
+							real patients. To supplement this, teaching tools have been developed but are
+							expensive and lack real-time feedback to inform healthcare trainees of the
+							effectiveness of their reduction.
+						</p>
+
+						<p>
+							A comprehensive training tool that provides real-time feedback would address this
+							market gap in several ways: it would provide a low-pressure, simulated environment
+							in which healthcare trainees can refine their technique, mitigating patient risk
+							while improving clinical efficiency. Instructors could derive trainee-specific
+							feedback from the tool, accelerating learning proficiency and ultimately reducing
+							treatment times and the cost of AGD for both patients and hospitals.
+						</p>
+
+						<div class="callout">
+							<p>
+								<strong>Need Statement.</strong> Healthcare trainees require an instrumented
+								shoulder device that enables them to practice Kocher&rsquo;s Maneuver while
+								receiving live feedback, improving clinical outcomes without risking patient
+								safety.
+							</p>
+						</div>
+					</section>
+
+					<!-- ══════════════════════════════════════════════════════════════
+					     SECTION 02 — THE FINAL DESIGN
+					     ══════════════════════════════════════════════════════════════ -->
+					<section class="project-section">
+						<h2><span class="num">02</span> The Final Design</h2>
+
+						<p>
+							The mechanical aspect of this design project focused on creating a mechanism that
+							supports the stepwise range of motion of Kocher&rsquo;s Maneuver, while
+							simultaneously providing biofidelic tactile feedback. This was accomplished
+							through a semi-captive <strong>track-and-pin model</strong> that includes tensile
+							and soft-tissue elements, mounted to a manikin for use.
+						</p>
+
+						<!-- Figure 22: labelled CAD only -->
+						<div class="image-gallery cols-1">
+							<div class="gallery-item">
+								<img src="../images/capstone-cad.jpg" alt="Labelled SolidWorks rendering of the final prototype, showing the manikin, glenoid track, humeral head and pin, humerus, biceps and triceps soft tissue, humerus DAQ compartment housing the ESP32, BNO055 and power supply, elbow friction hinge, forearm soft tissue, forearm DAQ compartment, forearm, and hand attachment point.">
+							</div>
+						</div>
+						<p class="gallery-caption">Labelled drawing of the final prototype.</p>
+
+						<p>
+							Kocher&rsquo;s Maneuver is a defined sequence of arm positions that guide the
+							humeral head from a dislocated state back into the glenoid. The clinical
+							procedure is shown anatomically below.
+						</p>
+
+						<!-- Figure 7: Kocher's Maneuver procedural diagram -->
+						<div class="image-gallery cols-1">
+							<div class="gallery-item">
+								<img src="../images/capstone-km-procedure.jpg" alt="Anatomical illustration of Kocher's Maneuver showing the four procedural stages, labelled a, b, c, d, with each stage depicting the body position and a small inset of the shoulder joint state during the reduction.">
+							</div>
+						</div>
+						<p class="gallery-caption">Procedural diagram of Kocher&rsquo;s Maneuver.</p>
+
+						<p>
+							To design the glenoid track, the humeral head and humerus were placed in the
+							intermediate positions of Kocher&rsquo;s Maneuver listed below, and the
+							track was generated around these positions using hard stops to limit the range of
+							motion. Extra clearance was incorporated into this model to allow the user to
+							deviate from the correct path so that the software can correct these deviations as
+							part of the teaching process.
+						</p>
+
+						<table class="specs-table">
+							<thead>
+								<tr><th>Position</th><th>Description</th></tr>
+							</thead>
+							<tbody>
+								<tr><td>1</td><td>Dislocated State</td></tr>
+								<tr><td>2</td><td>External Rotation</td></tr>
+								<tr><td>3</td><td>Anterior Flexion</td></tr>
+								<tr><td>4</td><td>Internal Rotation</td></tr>
+								<tr><td>5</td><td>Arm Sling Position</td></tr>
+							</tbody>
+						</table>
+						<p class="gallery-caption">Intermediate positions during Kocher&rsquo;s Maneuver used to generate the glenoid track geometry.</p>
+
+						<!-- The 5 supporting position photos -->
+						<div class="image-gallery cols-5">
+							<div class="gallery-item">
+								<img src="../images/capstone-pos-1.jpg" alt="Position 1, dislocated state. CAD rendering of the humeral head displaced anteriorly from the glenoid track at the start of the maneuver.">
+							</div>
+							<div class="gallery-item">
+								<img src="../images/capstone-pos-2.jpg" alt="Position 2, external rotation. CAD rendering of the arm rotated externally with the elbow flexed.">
+							</div>
+							<div class="gallery-item">
+								<img src="../images/capstone-pos-3.jpg" alt="Position 3, anterior flexion. CAD rendering of the arm flexed forward and elevated.">
+							</div>
+							<div class="gallery-item">
+								<img src="../images/capstone-pos-4.jpg" alt="Position 4, internal rotation. CAD rendering of the arm rotated internally across the body.">
+							</div>
+							<div class="gallery-item">
+								<img src="../images/capstone-pos-5.jpg" alt="Position 5, arm sling position. CAD rendering of the arm in the post-reduction sling position.">
+							</div>
+						</div>
+						<p class="gallery-caption">Each Kocher&rsquo;s Maneuver position rendered against the glenoid track that constrains the device to the correct path.</p>
+
+						<p>
+							Two fabric-based tensile elements provide the resistance profile: an
+							<strong>internal elastic</strong> that retains the humeral head against the glenoid
+							track, and an <strong>external spandex sheet</strong> attached around the track
+							that supplies most of the resistance during external rotation and shoulder flexion.
+							Soft-tissue sleeves for the biceps, triceps, and forearm were 3D-printed in
+							colorFabb varioShore TPU, with print settings and durometers selected from
+							small-scale samples evaluated in iterative testing with our clinical advisor,
+							Dr. Jeffrey Kay.
+						</p>
+
+						<p>
+							Three BNO055 IMU sensors track the manikin&rsquo;s motion in 3D space, streaming
+							quaternion data over Bluetooth Low Energy at 20&ndash;50&nbsp;Hz to a host computer
+							running a custom motion-tracking algorithm. The host renders the live arm position
+							alongside an expert-recorded &ldquo;Ground Truth&rdquo; motion profile, and uses
+							angular deviation between the two to drive an audio feedback tone, rewarding
+							the user when their arm enters the correct orientation for each KM stage and going
+							silent when it does not.
+						</p>
+					</section>
+
+					<!-- ══════════════════════════════════════════════════════════════
+					     SECTION 03 — DESIGN APPROACH
+					     ══════════════════════════════════════════════════════════════ -->
+					<section class="project-section">
+						<h2><span class="num">03</span> Design Approach</h2>
+
+						<p>
+							Our initial scope included all closed-reduction techniques, and we pursued a
+							<em>fully anatomical</em> shoulder model, one that would replicate the bones,
+							musculature, and connective tissue required to reproduce physiologically accurate
+							motion and resistance. What we failed to consider was how thin the literature is
+							for soft-tissue properties after traumatic injury and for the kinematics of a
+							dislocated joint. Without that information we were forced to reason from the
+							healthy shoulder, and the anatomically accurate model became infeasible inside an
+							eight-month project.
+						</p>
+
+						<p>
+							After a December meeting with our stakeholder, we refocused the scope to
+							<strong>only support Kocher&rsquo;s Maneuver using a track-and-pin design</strong>.
+							This pivot let us reference an existing pin-and-track patent as a starting point,
+							relaxed the soft-tissue brief from &ldquo;all anatomical features&rdquo; to
+							&ldquo;mimic the resistance felt during KM,&rdquo; and, because KM is a
+							formally sequenced maneuver, gave us codable reference points for the live
+							motion-tracking system. The change made it dramatically easier to score a
+							user&rsquo;s performance against a defined correct path.
+						</p>
+
+						<p>
+							Validating the &ldquo;feel&rdquo; of the joint required a clinical expert. Through
+							the McMaster Anatomy Department we connected with Dr. Jeffrey Kay, an orthopaedic
+							surgeon with extensive GH-trauma experience. His validation windows were narrow,
+							which forced us to prepare multiple soft-tissue configurations for each session
+							and conduct a <strong>grid-search of grommet placements and elastic tensions</strong>
+							in real time alongside Dr. Kay until the tactile feedback matched the sensation
+							he described from clinical practice. In retrospect this constraint accelerated the
+							soft-tissue work and was likely the catalyst for its success.
+						</p>
+					</section>
+
+					<!-- ══════════════════════════════════════════════════════════════
+					     SECTION 04 — MECHATRONICS & REAL-TIME FEEDBACK
+					     ══════════════════════════════════════════════════════════════ -->
+					<section class="project-section">
+						<h2><span class="num">04</span> Mechatronics &amp; Real-Time Feedback</h2>
+
+						<p>
+							The primary mechatronics objectives were to capture manikin motion in real time and
+							to provide actionable feedback on the accuracy of a user&rsquo;s KM procedure.
+							These were achieved through an integrated hardware-software pipeline that captures
+							the manikin&rsquo;s motion data and outputs both live 3D rendering and audio cues.
+						</p>
+
+						<p>
+							Three BNO055 sensors are mounted at the upper arm, lower arm, and manikin base. The
+							upper- and lower-arm sensors share a single ESP32-PICO microcontroller; the base
+							sensor is connected to a second ESP32-PICO. Both microcontrollers transmit
+							quaternion data to the host over Bluetooth Low Energy. Each unit is powered by a
+							portable Anker Power Bank Nano, with onboard ESP32-PICO regulation supplying the
+							sensors&rsquo; 3.3&nbsp;V. Compartments are padded with foam to secure the
+							components and minimise vibrations that could affect IMU readings.
+						</p>
+
+						<!-- Figure 31: live UI render alone on its own line -->
+						<div class="image-gallery cols-1">
+							<div class="gallery-item">
+								<img src="../images/capstone-ui-render.jpg" alt="Live 3D render of the manikin in the user interface, IMU connection status panel on the left, calibration controls below, and a 3D render of the arm in the right panel showing live shoulder, elbow, and humeral orientation.">
+							</div>
+						</div>
+						<p class="gallery-caption">Live 3D render of the manikin in the UI window.</p>
+
+						<!-- Figure 30: both parts on their own line -->
+						<div class="image-gallery cols-2">
+							<div class="gallery-item">
+								<img src="../images/capstone-electronics-bicep.jpg" alt="Bicep DAQ compartment showing the Anker power bank, ESP32-PICO microcontroller and BNO055 IMU mounted inside the upper-arm housing, with foam insulation padding the components.">
+							</div>
+							<div class="gallery-item">
+								<img src="../images/capstone-electronics-forearm.jpg" alt="Forearm DAQ compartment with the BNO055 IMU sensor embedded in foam insulation inside the lower-arm housing.">
+							</div>
+						</div>
+						<p class="gallery-caption">Bicep compartment featuring battery, ESP32-PICO and BNO055 sensor (left); foam-insulated BNO055 sensor embedded in the forearm compartment (right).</p>
+
+						<p>
+							A &ldquo;Ground Truth&rdquo; motion is recorded once by an expert user moving the
+							model through the stages of KM; this establishes the correct quaternion orientation
+							at each step and is saved as a JSON profile. When a trainee then attempts KM,
+							angular deviation between their current orientation and the stored expert
+							orientation is computed in real time. If the deviation falls below a UI-adjustable
+							threshold (2&ndash;45&deg;), the system plays a tone to confirm correct motion;
+							above the threshold, no tone plays, silently prompting the user to correct.
+						</p>
+					</section>
+
+					<!-- ══════════════════════════════════════════════════════════════
+					     SECTION 05 — VALIDATION
+					     ══════════════════════════════════════════════════════════════ -->
+					<section class="project-section">
+						<h2><span class="num">05</span> Validation</h2>
+
+						<p>
+							The final device replicated each target KM joint angle within the &plusmn;2&deg;
+							tolerance, measured using digital image analysis and a goniometer:
+						</p>
+
+						<table class="specs-table">
+							<thead>
+								<tr><th>Action</th><th>Target ROM</th><th>Measured ROM</th></tr>
+							</thead>
+							<tbody>
+								<tr><td>Elbow flexion</td><td>0&ndash;90&deg;</td><td>0&ndash;120&deg;</td></tr>
+								<tr><td>External shoulder rotation (flexed elbow)</td><td>0&ndash;70&deg;</td><td>0&ndash;90&deg;</td></tr>
+								<tr><td>Shoulder flexion from anatomical position</td><td>0&ndash;90&deg;</td><td>0&ndash;90&deg;</td></tr>
+								<tr><td>Internal shoulder rotation</td><td>0&ndash;160&deg;</td><td>0&ndash;160&deg;</td></tr>
+								<tr><td>Shoulder extension</td><td>0&ndash;70&deg;</td><td>0&ndash;70&deg;</td></tr>
+							</tbody>
+						</table>
+
+						<p>
+							Anthropometric dimensions agreed with literature values for a 50th-percentile male
+							to within &plusmn;17&nbsp;mm, well within normal anatomical variance. The
+							complete device weighs 12&nbsp;lbs, comfortably under the 51&nbsp;lb single-person
+							transport constraint. Dr. Kay&rsquo;s qualitative validation confirmed the device
+							produces the characteristic &ldquo;cresting&rdquo; sensation of the humeral head
+							moving over the glenoid rim and labrum during KM.
+						</p>
+
+						<p>
+							On the mechatronics side, IMU drift across 60-, 90-, and 120-second static-hold
+							trials produced mean absolute errors well under 0.1&deg;, comfortably below
+							the &plusmn;5&deg; threshold set with course instructors. End-to-end pipeline
+							latency stayed under 50&nbsp;ms during normal operation, supporting the
+							near-real-time feedback the teaching tool requires.
+						</p>
+
+						<div class="image-gallery cols-1">
+							<div class="gallery-item">
+								<img src="../images/capstone-drift-results.jpg" alt="UI showing drift-test results, three trials at 60 seconds, 90 seconds, and 120 seconds, with mean absolute errors of 0.005°, 0.010°, and 0.000° respectively, plotted as error-vs-time curves over the test duration.">
+							</div>
+						</div>
+						<p class="gallery-caption">Drift-test results for the IMU pipeline. Three trials at 60, 90, and 120 seconds, all with mean absolute error well under 0.1&deg;.</p>
+					</section>
+
+					<!-- ══════════════════════════════════════════════════════════════
+					     SECTION 06 — REFLECTION
+					     ══════════════════════════════════════════════════════════════ -->
+					<section class="project-section">
+						<h2><span class="num">06</span> Reflection</h2>
+
+						<p>
+							The device directly targets the current gap in medical training for anterior
+							glenohumeral reduction. By implementing lumped-parameter fabric-based tension
+							elements with a pin-and-track system, we approximated the forces and joint motions
+							required to complete an AGD reduction using KM, and successfully reproduced the
+							feeling of the joint mechanically &ldquo;popping&rdquo; back into place when guided
+							into the correct position. Three IMUs, paired with the live UI, render the
+							manikin&rsquo;s motion in real time and provide audio and visual guidance,
+							or, in evaluation mode, withhold guidance and score the trainee against
+							the recorded ground truth.
+						</p>
+
+						<p>
+							We acknowledge this is a prototype with real limitations. The fabric tension model
+							does not reproduce true anatomical structure, and the soft-tissue resistance
+							profile was validated qualitatively by Dr. Kay rather than quantitatively
+							characterised. My personal lesson from the project: <em>qualitative feedback
+							is harder to defend than quantitative, but sometimes it&rsquo;s all you have.
+							Engineers like numbers, but expert feedback is still data.</em> Future work
+							includes characterising the tensile elements, supporting additional reduction
+							techniques beyond KM, and adding nerve-impingement risk feedback. These steps
+							that could carry the trainer from a working prototype toward a teaching tool used
+							in medical curricula more broadly.
+						</p>
+					</section>
+
+					<!-- Project meta — moved to bottom of page, status removed -->
+					<dl class="project-meta">
+						<div class="meta-item">
+							<dt>Year</dt>
+							<dd>2025&ndash;2026</dd>
+						</div>
+						<div class="meta-item">
+							<dt>Team</dt>
+							<dd>Team 25, 5 students</dd>
+						</div>
+						<div class="meta-item">
+							<dt>Stakeholders</dt>
+							<dd>Dr. Wainmann, Dr. Deane</dd>
+						</div>
+					</dl>
+
+				</main>
+
+				<nav class="project-footnav">
+					<a href="../index.html">&larr;&nbsp;&nbsp;All Projects</a>
+					<a href="hydrofoil.html">Next: Hydrofoil&nbsp;&nbsp;&rarr;</a>
+				</nav>
+
+			</div>
+		</div>
+
+		<script>
+			window.onload = function() { document.body.classList.remove('is-preload'); }
+		</script>
+	</body>
+</html>
